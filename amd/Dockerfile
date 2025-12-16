@@ -21,10 +21,11 @@ RUN grep -vE 'torch$|torchvision$|torchaudio$' requirements.txt > temp_requireme
         accelerate \
         transformers \
         safetensors \
-        # ComfyUI Managerが必要な場合は追加 (任意)
-        # git clone https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manager
+    # ComfyUI Managerが必要な場合は追加 (任意)
+    && git clone https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manager \
+    && pip install --no-cache-dir -r ./custom_nodes/ComfyUI-Manager/requirements.txt
 
 # エントリポイントの作成 (WebUI起動スクリプト)
 # --listen 0.0.0.0 で外部からアクセス可能にする
 # --port 8188 はデフォルトだが明示
-ENTRYPOINT ["python", "/app/ComfyUI/main.py", "--listen", "0.0.0.0", "--port", "8188", "--lowvram", "--cpu-vae"]
+# ENTRYPOINT ["python3", "/app/ComfyUI/main.py", "--listen", "0.0.0.0", "--port", "8188", "--lowvram", "--cpu-vae"]

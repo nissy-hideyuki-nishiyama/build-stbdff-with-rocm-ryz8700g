@@ -658,6 +658,17 @@ pip install -r temp_requirements.txt
 
 ```
 
+2. Docker コンテナ内で ComfyUI Manager をインストールする
+
+```bash
+[以降は、Docker コンテナ内で実行するコマンド]
+# ComfyUI Manager の github リポジトリをクローンする
+cd /app/ComfyUI/custom_nodes
+git clone https://github.com/comfyanonymous/ComfyUI-Manager.git comfyui_manager
+# ComfyUI Manager の 依存パッケージをインストールする
+pip install -r comfyui_manager/requirements.txt
+```
+
 ## 9. 起動確認と Docker イメージへの保存
 
 - ComfyUI が正常に動作することを確認し、動作確認ができた Docker コンテナを Docker イメージとして保存する

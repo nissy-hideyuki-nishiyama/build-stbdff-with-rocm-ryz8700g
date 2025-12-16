@@ -4,7 +4,7 @@ services:
     # build: .
     # 2. 事前にビルドしたイメージや公開されているイメージを使う場合
     # image: your_username/comfyui-rocm:latest
-    image: rocm/comfy_hnishi:latest
+    image: rocm/comfyui:latest
     
     container_name: comfyui_rocm
     
@@ -17,20 +17,23 @@ services:
       # メインのコンピュートインターフェース
       - /dev/kfd
       # Direct Rendering Interface (DRI)
-      - /dev/dri
+      - /dev/dri/renderD128
       
     # 永続化のためのボリュームマウント
     volumes:
       # ホストのモデル/設定フォルダをコンテナ内にマウント
       # ホスト側: ~/comfy_data/models/checkpoints (Stable Diffusionモデル)
       # コンテナ側: /app/ComfyUI/models/checkpoints
-      - ${HOME}/workdir/rocm/comfy_data/models/checkpoints:/app/ComfyUI/models/checkpoints
+      - ${HOME}/workdir/common/comfy_data/models:/app/ComfyUI/models
       
       # ホストの出力フォルダをコンテナ内にマウント
-      # - ${HOME}/workdir/rocm/comfy_data/output:/app/ComfyUI/output
-      
+      # - ${HOME}/workdir/common/comfy_data/output:/app/ComfyUI/output
+      - /mnt/comfy_data/output:/app/ComfyUI/output
+      # 入力ファイル（アップロードなど）
+      # - ${HOME}/workdir/common/comfy_data/input:/app/ComfyUI/input
+      - /mnt/comfy_data/input:/app/ComfyUI/input
       # カスタムノードの管理
-      # - ${HOME}/workdir/rocm/comfy_data/custom_nodes:/app/ComfyUI/custom_nodes
+      - ${HOME}/workdir/rocm/comfy_data/custom_nodes:/app/ComfyUI/custom_nodes
 
     # 8700G (gfx1103) のプレビューサポートに推奨される環境変数
     environment:

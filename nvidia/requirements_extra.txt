@@ -1,0 +1,13 @@
+opencv-python
+pillow
+toml
+GitPython
+PyGithub
+matrix-nio
+transformers
+huggingface-hub
+typer
+rich
+typing-extensions
+uv
+chardet
