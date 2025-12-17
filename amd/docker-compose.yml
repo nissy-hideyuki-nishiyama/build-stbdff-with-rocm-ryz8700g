@@ -4,7 +4,7 @@ services:
     # build: .
     # 2. 事前にビルドしたイメージや公開されているイメージを使う場合
     # image: your_username/comfyui-rocm:latest
-    image: rocm/comfyui:latest
+    image: comfyui-rocm:latest
     
     container_name: comfyui_rocm
     
@@ -22,16 +22,11 @@ services:
     # 永続化のためのボリュームマウント
     volumes:
       # ホストのモデル/設定フォルダをコンテナ内にマウント
-      # ホスト側: ~/comfy_data/models/checkpoints (Stable Diffusionモデル)
-      # コンテナ側: /app/ComfyUI/models/checkpoints
-      - ${HOME}/workdir/common/comfy_data/models:/app/ComfyUI/models
-      
+      - ${HOME}/comfy_data/models:/app/ComfyUI/models
       # ホストの出力フォルダをコンテナ内にマウント
-      # - ${HOME}/workdir/common/comfy_data/output:/app/ComfyUI/output
-      - /mnt/comfy_data/output:/app/ComfyUI/output
+      - ${HOME}/comfy_data/output:/app/ComfyUI/output
       # 入力ファイル（アップロードなど）
-      # - ${HOME}/workdir/common/comfy_data/input:/app/ComfyUI/input
-      - /mnt/comfy_data/input:/app/ComfyUI/input
+      - ${HOME}/comfy_data/input:/app/ComfyUI/input
       # カスタムノードの管理
       - ${HOME}/workdir/rocm/comfy_data/custom_nodes:/app/ComfyUI/custom_nodes
 
@@ -50,7 +45,7 @@ services:
     command: 
       [
         "python3", 
-        "/app/ComfyUI/main.py", 
+        "main.py", 
         "--listen", "0.0.0.0", 
         "--port", "8188", 
         "--lowvram", 
@@ -60,10 +55,10 @@ services:
     # デタッチモード (docker run -d に相当)
     # docker compose up で起動する際に -d オプションを指定すれば不要ですが、
     # ここで設定することで、コンテナが予期せず終了した際に再起動させることも可能です。
-    # restart: unless-stopped
+    restart: unless-stopped
     
     # TTY割り当てと標準入出力の保持 (docker run -it に相当)
     # 通常、-d (デタッチモード)と組み合わせて使用されるため、
     # docker-composeではこの記述は省略されることが多いですが、必要に応じて含めます。
-    # tty: true
-    # stdin_open: true
+    tty: true
+    stdin_open: true

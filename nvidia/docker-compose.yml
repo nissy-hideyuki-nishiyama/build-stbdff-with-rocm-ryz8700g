@@ -26,16 +26,13 @@ services:
     # これらのディレクトリは、実行前にホストOS上に存在する必要があります
     volumes:
       # モデルファイル、チェックポイント
-      # - ${HOME}/workdir/common/comfy_data/models/checkpoints:/app/ComfyUI/models/checkpoints
-      - ${HOME}/workdir/common/comfy_data/models:/app/ComfyUI/models
-      # 生成された画像/動画の出力先
-      # - ${HOME}/workdir/common/comfy_data/output:/app/ComfyUI/output
-      - /mnt/comfy_data/output:/app/ComfyUI/output
+      - ${HOME}/comfy_data/models:/app/ComfyUI/models
+      # 生成された画像/動画の出力先 NFSサーバやSAMBAサーバにするとスマホやタブレットで確認できる
+      - ${HOME}/comfy_data/output:/app/ComfyUI/output
       # 入力ファイル（アップロードなど）
-      # - ${HOME}/workdir/common/comfy_data/input:/app/ComfyUI/input
-      - /mnt/comfy_data/input:/app/ComfyUI/input
+      - ${HOME}/comfy_data/input:/app/ComfyUI/input
       # カスタムノード
-      - ${HOME}/workdir/cuda/comfy_data/custom_nodes:/app/ComfyUI/custom_nodes
+      - ${HOME}/comfy_data/custom_nodes:/app/ComfyUI/custom_nodes
       
     # コンテナ起動時に実行するコマンド
     # ComfyUIを外部アクセス可能な状態で起動します

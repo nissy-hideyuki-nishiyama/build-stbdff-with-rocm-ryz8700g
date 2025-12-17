@@ -729,7 +729,8 @@ exit
 # コンテナIDまたはコンテナ名を確認する
 docker container list --all
 # Docker コンテナを Docker イメージとして保存する
-docker commit <コンテナIDまたはコンテナ名> rocm/comfyui_${USER}:latest
+# docker commit <コンテナIDまたはコンテナ名> rocm/comfyui_${USER}:latest
+docker commit <コンテナIDまたはコンテナ名> comfyui-rocm:latest
 ```
 
 3. 保存した Docker イメージを確認する
@@ -737,20 +738,20 @@ docker commit <コンテナIDまたはコンテナ名> rocm/comfyui_${USER}:late
 ```bash
 # 保存した Docker イメージを確認する
 docker image list | grep comfyui
-rocm/comfyui          latest              <イメージID>        <作成日時>        <サイズ>
+comfyui-rocm          latest              <イメージID>        <作成日時>        <サイズ>
 ```
 
 4. 保存した Docker イメージから Docker コンテナを起動して、ComfyUI が動作することを確認する
 
 ```bash
 # 保存した Docker イメージから Docker コンテナを起動する
-docker run -it -d --name rocm_comfyui_${USER} -p 8188:8188 \
+docker run -it -d --name comfyui_rocm -p 8188:8188 \
   --device=/dev/kfd --device=/dev/dri \
   -v ${HOME}/workdir/rocm/comfy_data/models/checkpoints:/app/ComfyUI/models/checkpoints \
   -e HSA_OVERRIDE_GFX_VERSION=11.0.0 \
   -e TORCH_COMMAND_LINE="--opt-sdp-attention" \
   -e PYTORCH_HIP_ALLOC_CONF="garbage_collection_threshold:0.9,max_split_size_mb:512" \
-  rocm/comfyui:latest \
+  comfyui-rocm:latest \
   python /app/ComfyUI/main.py --listen 0.0.0.0 --port 8188 --lowvram --cpu-vae
 
 ```

@@ -2,8 +2,23 @@
 # ※ rocm/pytorch:latest は 7.x系を指していることが多いですが、正確なタグを推奨
 FROM rocm/pytorch:rocm7.1_ubuntu24.04_py3.12_pytorch_release_2.8.0
 
+# 必要なパッケージのインストール
+# RUN apt update && apt install -y tree vim \
+#     && rm -rf /var/lib/apt/lists/*
+
 # コンテナ内の作業ディレクトリを設定
 WORKDIR /app
+
+# 1. 仮想環境(venv)の作成
+# ComfyUI-Managerで導入できるカスタムノードはvenv環境を前提としているものが多いため、ここでvenvを作成しておく
+# すでにROCm版のPytorchのDickerイメージは /opt/venv/bin 以下を利用するvenv環境で起動している
+# RUN python3 -m venv /app/.venv --system-site-packages
+
+# 2. 環境変数の設定 (重要)
+# これにより、以降のRUNコマンドやコンテナ起動時の「python」がvenv内のものを指すようになります
+# すでにROCm版のPytorchのDickerイメージは venv環境にPATHを通していた
+# PATH=/opt/venv/bin:/opt/rocm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# ENV PATH="/app/.venv/bin:$PATH"
 
 # ComfyUIのクローンと初期セットアップ
 RUN git clone https://github.com/comfyanonymous/ComfyUI.git /app/ComfyUI
@@ -20,12 +35,17 @@ RUN grep -vE 'torch$|torchvision$|torchaudio$' requirements.txt > temp_requireme
         diffusers \
         accelerate \
         transformers \
-        safetensors \
-    # ComfyUI Managerが必要な場合は追加 (任意)
-    && git clone https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manager \
-    && pip install --no-cache-dir -r ./custom_nodes/ComfyUI-Manager/requirements.txt
+        safetensors
+    # ComfyUI ManagerはDockerホスト側の共有ボリュームにインストールする
+    # && git clone https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manager \
+    # && pip install --no-cache-dir -r ./custom_nodes/ComfyUI-Manager/requirements.txt
+
+# 補足的な依存関係のインストール（例：一部のカスタムノードで必要）
+# ComfyUIのオリジナルのrequirements.txtに含まれていないものをこちらで追加
+COPY requirements_extra.txt .
+RUN if [ -f requirements_extra.txt ]; then cat requirements_extra.txt && pip install --no-cache-dir -r requirements_extra.txt; fi
 
 # エントリポイントの作成 (WebUI起動スクリプト)
 # --listen 0.0.0.0 で外部からアクセス可能にする
 # --port 8188 はデフォルトだが明示
-# ENTRYPOINT ["python3", "/app/ComfyUI/main.py", "--listen", "0.0.0.0", "--port", "8188", "--lowvram", "--cpu-vae"]
+ENTRYPOINT ["python3", "main.py", "--listen", "0.0.0.0", "--port", "8188", "--lowvram", "--cpu-vae"]
