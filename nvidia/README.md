@@ -40,7 +40,8 @@
 - インストール中に必要なパッケージやドライバを選択しますが、後でDockerイメージ内で設定するため、最小限のインストールで問題ありません。
 - カーネルやパッケージは最新の安定版に更新しておきます。
 - gitなどの基本的なツールもインストールしておくと便利です。
-```bashsudo apt update
+```bash
+sudo apt update
 sudo apt upgrade -y
 ```
 
@@ -125,7 +126,8 @@ docker run -d --name comfyui-nvidia \
   comfyui-nvidia:latest
 ```
 - コンテナが正常に起動していることを確認します。
-```bashdocker ps
+```bash
+docker ps
 CONTAINER ID   IMAGE                 COMMAND                   CREATED      STATUS       PORTS                                         NAMES
 e9ac5830b81e   comfyui-cuda:latest   "/opt/nvidia/nvidia_…"   2 days ago   Up 2 hours   0.0.0.0:8288->8288/tcp, [::]:8288->8288/tcp   comfyui_cuda
 ```

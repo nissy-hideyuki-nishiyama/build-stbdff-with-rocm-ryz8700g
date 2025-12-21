@@ -43,10 +43,13 @@ services:
 
     # 起動時の実行コマンド (docker run の末尾のコマンドに相当)
     # これにより、ComfyUIが指定されたオプションで起動されます。
+    # デフォルトのFP16からFP8に変更して、品質よりも生成速度を優先する
     command: 
       [
         "python3", 
         "main.py", 
+        "--fp8_e4m3fn-text-enc",
+        "--fp8_e4m3fn-unet",
         "--listen", "0.0.0.0", 
         "--port", "8288"
       ]
