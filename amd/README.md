@@ -205,7 +205,7 @@ AMD ROCm による Stable Diffusion + ComfyUI が稼働している環境を下�
 8. ComfyUI のインストールとセットアップ
 9. 起動確認と Docker イメージへの保存
 10. 動かしてみる
-11. Dockerfile と docker-compose.yml の保存
+11. Dockerfile と docker-compose.yml
 
 ## 4. AMD GPU Driver と ROCm のインストール
 
@@ -569,18 +569,24 @@ docker container stop <コンテナIDまたはコンテナ名>  # コンテナ�
 
 - 画像生成AIのユーザー環境を構築するために、ユーザーのホームディレクトリ以下に作業ディレクトリを作成する
   - 主に画像生成モデルのデータや、生成した画像データを保存するためのディレクトリを作成し、これを Docker コンテナにマウントする
+  - ComfyUI-Managerを Dockerホストの ~/workdir/rocm/confy_data/custom_nodes 以下に保存し、ComfyUI-Managerでインストールされる他のカスタムノードもDockerホスト側の共有ディレクトリで管理する
   - 以下の例では、~/workdir ディレクトリを作成し、その下に rocm ディレクトリを作成する
   
 ```bash
 # ホームディレクトリ以下に作業ディレクトリを作成する
-mkdir -p ~/workdir/rocm/confy_data/models/checkpoints
-mkdir -p ~/workdir/rocm/confy_data/output
-mkdir -p ~/workdir/rocm/confy_data/custom_nodes
+mkdir -p ${HOME}/workdir/rocm/confy_data/models/checkpoints
+mkdir -p ${HOME}/workdir/rocm/confy_data/output
+mkdir -p ${HOME}/workdir/rocm/confy_data/custom_nodes
 
 # Stable Diffusion 1.5 モデルファイルをダウンロードして、checkpoints ディレクトリに保存する
 # 例: v1-5-pruned-emaonly.safetensors をダウンロードする場合
-cd ~/workdir/rocm/confy_data/models/checkpoints
+cd ${HOME}/workdir/rocm/confy_data/models/checkpoints
 wget https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors
+
+# ComfyUI-Manager のgithubリポジトリを複製する
+# ComfyUI-Manager の依存パッケージは、DockerfileでDockerイメージビルド中にインストールしている
+cd ${HOME}/workdir/rocm/confy_data
+git clone https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manage
 ```
 - ディレクトリ構成の例を以下に示す
 
@@ -588,7 +594,7 @@ wget https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pru
 [ディレクトリ構成]
 ~/workdir/rocm
 └── comfy_data        # ConfyUI 用データ格納ディレクトリ
-    ├── custom_nodes  # ConfyUI 用カスタムノード格納ディレクトリ
+    ├── custom_nodes  # ConfyUI 用カスタムノード格納ディレクトリ。ComfyUI-Managerを含めて、全てのカスタムノードはDockerホスト側で管理される
     ├── models    # 画像生成モデル格納ディレクトリ
     │   └── checkpoints # Stable Diffusion モデル格納ディレクトリ
     │       └── v1-5-pruned-emaonly.safetensors   # Stable Diffusion 1.5 モデルファイル例
@@ -773,6 +779,30 @@ docker run -it -d --name comfyui_rocm -p 8188:8188 \
 6. 生成された画像が ~/workdir/rocm/comfy_data/output ディレクトリに保存されていることを確認する
 7. 生成された画像を確認する
 8. 必要に応じて、ワークフローやテキストプロンプトを変更して、様々な画像生成を試してみる
+
+## 11. Dockerfile と docker-compose.yml を使った環境構築
+
+- 上記の 5-8(6を除く) までのインストール・構築手順を Dockerfile に纏めている。6は個別にDockerホストで実施する
+- 上記の 9 の環境変数を設定したコンテナ起動を、docker-compose.yml に纏めている
+
+1. 上記の 1-4 までをDockerホスト(Ubuntuマシン)上で実施する
+2. 上記の 6 を実施する
+3. 本 github リポジトリを ${HOME} 以下の適当なディレクトリにgit clone する
+```bash
+mkdir -p ${HOME}/workdir
+cd ${HOME}/workdir
+git clone https://github.com/nissy-hideyuki-nishiyama/build-stbdff-with-rocm-ryz8700g.git
+```
+4. 作業ディレクトリに移動し、Dockerイメージをビルドし、「comfyui-rocm:latest」というタグでイメージを保存する。これは、上記の5-8の作業をまとめて実施することと同等である
+```bash
+cd ${HOME}/workdir/build-stbdff-with-rocm-ryz8700g/amd
+docker build -t comfyui-rocm:latest .
+```
+5. ComfyUI を上記でビルドしたDockerイメージからDockerコンテナとして起動する
+```bash
+docker compose up -d
+```
+6. ブラウザで ComfyUI (http://127.0.0.1:8188/ または http://[DockerホストのUbuntuのIP]:8188/) にアクセスして、ComfyUI の GUI が表示されることを確認する
 
 # 参考
 - [AMD ROCm documentation](https://rocm.docs.amd.com/en/latest/)

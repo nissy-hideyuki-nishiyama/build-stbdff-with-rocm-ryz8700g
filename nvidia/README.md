@@ -104,9 +104,9 @@ cd build-stbdff-with-rocm-ryz8700g
 - 本リポジトリの`nvidia`ディレクトリに移動し、以下のコマンドでDockerイメージをビルドします。
 ```bash
 cd nvidia
-docker build -t comfyui-nvidia:latest .
+docker build -t comfyui-cuda:latest .
 ```
-- ビルドが完了したら、`docker images`コマンドで`comfyui-nvidia:latest`イメージが作成されていることを確認します。
+- ビルドが完了したら、`docker images`コマンドで`comfyui-cuda:latest`イメージが作成されていることを確認します。
 ```bash
 docker images comfyui-cuda
 REPOSITORY     TAG       IMAGE ID       CREATED      SIZE
@@ -116,14 +116,14 @@ comfyui-cuda   latest    4101c77e1282   2 days ago   14.6GB
 ### 7. Dockerコンテナの起動
 - 以下のコマンドでDockerコンテナを起動します。共有ボリュームをマウントし、NVIDIA GPUを使用するように設定します。
 ```bash
-docker run -d --name comfyui-nvidia \
+docker run -d --name comfyui-cuda \
   --gpus all \
   -p 8288:8288 \
   -v ${HOME}/comfy_data/models:/app/ComfyUI/models \
   -v ${HOME}/comfy_data/custom_nodes:/app/ComfyUI/custom_nodes \
   -v ${HOME}/comfy_data/outputs:/app/ComfyUI/outputs \
   -v ${HOME}/comfy_data/users:/app/ComfyUI/users \
-  comfyui-nvidia:latest
+  comfyui-cuda:latest
 ```
 - コンテナが正常に起動していることを確認します。
 ```bash
@@ -150,7 +150,7 @@ docker restart comfyui_cuda
 ```
 - ComfyUIのインターフェースに戻り、ComfyUI-Managerが正しくインストールされていることを確認します。WEB UIの左上に「ComfyUI-Manager」のメニューが表示されていれば成功です。
 
-### 9. モデルの追加
+### 10. モデルの追加
 - ComfyUIの`models`ディレクトリにStabledifusionのアニメ風イラスト生成モデルを追加します。この作業はDockerホスト側で行います。
 - これらの操作は、Dockerホスト側の共有ボリュームに直接ファイルを配置することで行います。 ここでは下記のモデルを参考に説明します。
   - [cagliostrolab/animagine-xl-4.0 (約7GB)](https://huggingface.co/cagliostrolab/animagine-xl-4.0)
@@ -158,15 +158,35 @@ docker restart comfyui_cuda
 wget https://huggingface.co/cagliostrolab/animagine-xl-4.0/resolve/main/animagine-xl-4.0.safetensors -O ${HOME}/comfy_data/models/animagine-xl-4.0.safetensors
 ```
 
-### 10. ComfyUIの再起動
+### 11. ComfyUIの再起動
 - モデルを追加した後、ComfyUIを再起動して新しいモデルを認識させます。
 ```bash
 docker restart comfyui_cuda
 ```
 
-### 11. 画像生成の開始
+### 12. 画像生成の開始
 - ComfyUIのインターフェースに戻り、新しいモデルが利用可能になっていることを確認します。
 - 画像生成ノードを配置し、アニメ風イラストの生成を開始します。生成された画像は、共有ボリュームの`outputs`ディレクトリに保存されます。
+
+
+## Dockerfile と docker-compose.yml を使った環境構築
+
+- 上記の 6-8(6を除く) までのインストール・構築手順を Dockerfile に纏めている。9-10は個別にDockerホストで実施する
+- 上記の 9 の環境変数を設定したコンテナ起動を、docker-compose.yml に纏めている
+
+1. 上記の 1-5 までをDockerホスト(Ubuntuマシン)上で実施する
+2. 上記の 9-10 をDockerホスト(Ubuntuマシン)上で実施する
+3. 作業ディレクトリに移動し、Dockerイメージをビルドし、「comfyui-cuda:latest」というタグでイメージを保存する。これは、上記の6-8の作業をまとめて実施することと同等である
+```bash
+cd ${HOME}/workdir/build-stbdff-with-rocm-ryz8700g/nvidia
+docker build -t comfyui-cuda:latest .
+```
+4. ComfyUI を上記でビルドしたDockerイメージからDockerコンテナとして起動する
+```bash
+docker compose up -d
+```
+5. ブラウザで ComfyUI (http://127.0.0.1:8288/ または http://[DockerホストのUbuntuのIP]:8288/) にアクセスして、ComfyUI の GUI が表示されることを確認する
+
 
 ## トラブルシューティング
 - コンテナが起動しない場合、`docker logs comfyui_cuda`コマンドでログを確認し、エラーメッセージをチェックします。
