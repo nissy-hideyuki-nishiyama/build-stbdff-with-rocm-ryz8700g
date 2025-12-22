@@ -24,3 +24,48 @@
   - ChatGPTなどの公開されている画像生成AIで、なにかしらのプロンプトを入力して、画像を生成したことがある
  
 上記のことについては、詳しいサイトがいっぱいあるので、そちらを参照して下さい。
+本サイトは、Dockerコンテナによる Stablediffusion + ComfyUI の環境構築がメインです。
+
+
+## 著者の環境(2025/12時点)
+
+- 画像生成AIマシン: Ubuntu 24.04.3
+  - ROCm版Dockerコンテナ : rocm/pytorch:rocm7.1_ubuntu24.04_py3.12_pytorch_release_2.8.0
+  - CUDA版Dockerコンテナ : nvidia/cuda:13.0.2-devel-ubuntu24.04 + python-3.12.3 + pytorch_2.9.1
+  - Stablediffusion + ComfyUI 環境
+  ```bash
+  ${HOME}/workdir/
+    ├── build-stbdff-with-rocm-ryz8700g : 本リポジトリ
+    │   ├── README.md
+    │   ├── amd
+    │   │   ├── Dockerfile               : Dockerファイル
+    │   │   ├── README.md
+    │   │   ├── docker-compose.mine.yml  : 個人用docker composeファイル。NFS共有ディレクトリを利用するように一部変更している
+    │   │   ├── docker-compose.yml       : Ubuntu で閉じた環境
+    │   │   └── requirements_extra.txt   : ComffyUIの初回インストール時に必要になった追加パッケージを記述した
+    │   └── nvidia
+    │       ├── Dockerfile
+    │       ├── Dockerfile.20251214
+    │       ├── README.md
+    │       ├── docker-compose-mine.yml
+    │       ├── docker-compose.yml
+    │       └── requirements_extra.txt
+    ├── common
+    │   └── comfy_data
+    │       ├── models
+    │       │   ├── checkpoints : SSDの容量節約のため、ROCm版とCUDA版で共有する。
+    │       │   └── loras       : 同上
+    │       └── output
+    ├── cuda
+    │   └── comfy_data
+    │       └── custom_nodes    : ComfyUI-Mannagerで管理するカスタムノードは微妙にずれるため、個別に管理する
+    └── rocm
+        └── comfy_data
+            └── custom_nodes    : 同上  
+  ```
+- SAMBA・NFS共有サーバ: TrueNAS 25.04.3
+  ‐ 生成された画像をNFSマウントしたディレクトリ(/mnt/comfy_data)に保存する
+  - タブレットPCやほかのWindows PCからこのディレクトリをSAMBA経由で閲覧できる
+- Windows 11
+  - vsCodeのRemote-SSHで、画像生成AIマシンをメンテナンス・管理する
+  - WEBブラウザで、ComfyUIに接続し、生成ジョブやプロンプト入力を実行する
