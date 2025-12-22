@@ -1,0 +1,66 @@
+services:
+  comfyui:
+    # 以前ビルドしたDockerイメージ名
+    image: comfyui-cuda:latest
+    
+    # コンテナ名
+    container_name: comfyui_cuda
+    
+    # NVIDIA GPUへのアクセスを有効化する設定
+    # `--gpus all` に相当します
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, utility, compute]
+              
+    # ポートマッピング: ホストOS側:コンテナ側
+    # `-p 8288:8288` に相当します
+    ports:
+      - "8288:8288"
+      
+    # ボリュームマウント: ホストOS側:コンテナ側
+    # ホストOSのホームディレクトリからの相対パスを使用しています
+    # これらのディレクトリは、実行前にホストOS上に存在する必要があります
+    volumes:
+      # モデルファイル、チェックポイント
+      # - ${HOME}/workdir/common/comfy_data/models/checkpoints:/app/ComfyUI/models/checkpoints
+      - ${HOME}/workdir/common/comfy_data/models:/app/ComfyUI/models
+      # 生成された画像/動画の出力先
+      # - ${HOME}/workdir/common/comfy_data/output:/app/ComfyUI/output
+      - /mnt/comfy_data/output:/app/ComfyUI/output
+      # 入力ファイル（アップロードなど）
+      # - ${HOME}/workdir/common/comfy_data/input:/app/ComfyUI/input
+      - /mnt/comfy_data/input:/app/ComfyUI/input
+      # カスタムノード
+      - ${HOME}/workdir/cuda/comfy_data/custom_nodes:/app/ComfyUI/custom_nodes
+      
+    # コンテナ起動時に実行するコマンド
+    # ComfyUIを外部アクセス可能な状態で起動します
+    # command: python3 main.py --listen 0.0.0.0 --port 8288
+
+    # 起動時の実行コマンド (docker run の末尾のコマンドに相当)
+    # これにより、ComfyUIが指定されたオプションで起動されます。
+    # デフォルトのFP16からFP8に変更して、品質よりも生成速度を優先する
+    command: 
+      [
+        "python3", 
+        "main.py", 
+        "--fp8_e4m3fn-text-enc",
+        "--fp8_e4m3fn-unet",
+        "--listen", "0.0.0.0", 
+        "--port", "8288"
+      ]
+    
+    # デタッチモード (docker run -d に相当)
+    # docker compose up で起動する際に -d オプションを指定すれば不要ですが、
+    # ここで設定することで、コンテナが予期せず終了した際に再起動させることも可能です。
+    restart: unless-stopped
+    
+    # TTY割り当てと標準入出力の保持 (docker run -it に相当)
+    # 通常、-d (デタッチモード)と組み合わせて使用されるため、
+    # docker-composeではこの記述は省略されることが多いですが、必要に応じて含めます。
+    tty: true
+    stdin_open: true
