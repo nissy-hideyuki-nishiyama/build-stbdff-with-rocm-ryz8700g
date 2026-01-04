@@ -36,6 +36,8 @@ services:
       - /mnt/comfy_data/input:/app/ComfyUI/input
       # カスタムノード
       - ${HOME}/workdir/cuda/comfy_data/custom_nodes:/app/ComfyUI/custom_nodes
+      # userディレクトリ
+      # - ${HOME}/workdir/cuda/comfy_data/user:/app/ComfyUI/user
       
     # コンテナ起動時に実行するコマンド
     # ComfyUIを外部アクセス可能な状態で起動します
@@ -44,12 +46,15 @@ services:
     # 起動時の実行コマンド (docker run の末尾のコマンドに相当)
     # これにより、ComfyUIが指定されたオプションで起動されます。
     # デフォルトのFP16からFP8に変更して、品質よりも生成速度を優先する
+    # テキストプロンプトのエンコーダーをCPU側で実施し、より大きなモデルを導入できるようにする
     command: 
       [
         "python3", 
         "main.py", 
-        "--fp8_e4m3fn-text-enc",
         "--fp8_e4m3fn-unet",
+        # "--fp8_e4m3fn-text-enc",
+        # "--fp16-text-enc",
+        "--fp32-text-enc",
         "--listen", "0.0.0.0", 
         "--port", "8288"
       ]

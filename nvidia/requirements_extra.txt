@@ -11,3 +11,4 @@ rich
 typing-extensions
 uv
 chardet
+accelerate

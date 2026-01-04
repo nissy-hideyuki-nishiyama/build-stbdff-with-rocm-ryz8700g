@@ -1,8 +1,8 @@
 # Dockerfile
 
-# NVIDIA公式のCUDA 13.0.2ベースイメージを使用 (Ubuntu 24.04)
+# NVIDIA公式のCUDA 13.1.0ベースイメージを使用 (Ubuntu 24.04)
 # RTX 5000番台は新しいCUDAを必要とするため、バージョンは適宜最新のものに更新してください
-FROM nvidia/cuda:13.0.2-devel-ubuntu24.04
+FROM nvidia/cuda:13.1.0-devel-ubuntu24.04
 
 # 必要なパッケージのインストール
 RUN apt update && apt install -y \

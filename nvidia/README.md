@@ -52,22 +52,25 @@ sudo apt upgrade -y
 - インストール後、`docker --version`および`docker-compose --version`コマンドで正しくインストールされていることを確認します。
 
 ### 3. NVIDIAドライバとDockerのNVIDIAコンテナツールキットのインストール
-- DockerホストとなるUbuntuマシンにNVIDIA GPUドライバとNVIDIAコンテナツールキットをインストールします。
+- DockerホストとなるUbuntuマシンにNVIDIA GPUドライバとNVIDIAコンテナツールキットの順番でインストールします。
+  - NVIDIA GPUドライバ: open kernel module と proprietary kernel module があるが、RTX2xxx以降はopen kernel moduleを推奨(NVIDIA公認)
+  - NVIDIAコンテナツールキット
+  - (オプション。画像生成AIだけなら不要) CUDAツールキット
 - NVIDIA GPUを使用する場合、公式ドキュメントに従い、NVIDIAドライバとNVIDIAコンテナツールキットをインストールします。
 - 公式手順: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker
 - インストール後、`nvidia-smi`コマンドでGPUが認識されていることを確認します。
 ```bash
 nvidia-smi
-Tue Dec 16 18:59:09 2025       
+Sun Jan  4 17:59:30 2026       
 +-----------------------------------------------------------------------------------------+
-| NVIDIA-SMI 580.95.05              Driver Version: 580.95.05      CUDA Version: 13.0     |
+| NVIDIA-SMI 580.95.05              Driver Version: 590.44.01      CUDA Version: 13.1     |
 +-----------------------------------------+------------------------+----------------------+
 | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
 | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
 |                                         |                        |               MIG M. |
 |=========================================+========================+======================|
-|   0  NVIDIA GeForce RTX 5070 Ti     Off |   00000000:01:00.0 Off |                  N/A |
-|  0%   26C    P8             14W /  300W |     245MiB /  16303MiB |      0%      Default |
+|   0  NVIDIA GeForce RTX 5070 Ti     On  |   00000000:01:00.0 Off |                  N/A |
+|  0%   28C    P8             11W /  250W |     245MiB /  16303MiB |      0%      Default |
 |                                         |                        |                  N/A |
 +-----------------------------------------+------------------------+----------------------+
 
@@ -76,8 +79,8 @@ Tue Dec 16 18:59:09 2025
 |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
 |        ID   ID                                                               Usage      |
 |=========================================================================================|
-|    0   N/A  N/A            2447      C   python3                                 222MiB |
-|    0   N/A  N/A            3423      G   /usr/lib/xorg/Xorg                        4MiB |
+|    0   N/A  N/A            2131      G   /usr/lib/xorg/Xorg                        4MiB |
+|    0   N/A  N/A            5452      C   python3                                 222MiB |
 +-----------------------------------------------------------------------------------------+
 ```
 
