@@ -54,4 +54,4 @@ RUN if [ -f requirements_extra.txt ]; then cat requirements_extra.txt && pip ins
 EXPOSE 8288
 
 # 起動コマンド
-CMD ["python3", "main.py", "--listen", "0.0.0.0", "--port", "8288"]
+CMD ["python3", "main.py", "--fp32-text-enc", "--fp8_e4m3fn-unet", "--listen", "0.0.0.0", "--port", "8288"]

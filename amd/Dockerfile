@@ -1,10 +1,11 @@
 # ベースイメージ: ROCm 7.1とPyTorchがプリインストールされた公式イメージ
 # ※ rocm/pytorch:latest は 7.x系を指していることが多いですが、正確なタグを推奨
-FROM rocm/pytorch:rocm7.1_ubuntu24.04_py3.12_pytorch_release_2.8.0
+# FROM rocm/pytorch:rocm7.1_ubuntu24.04_py3.12_pytorch_release_2.8.0
+FROM rocm/pytorch:rocm7.1_ubuntu24.04_py3.12_pytorch_release_2.9.1
 
 # 必要なパッケージのインストール
-# RUN apt update && apt install -y tree vim \
-#     && rm -rf /var/lib/apt/lists/*
+RUN apt update && apt install -y tree vim \
+    && rm -rf /var/lib/apt/lists/*
 
 # コンテナ内の作業ディレクトリを設定
 WORKDIR /app
@@ -45,7 +46,10 @@ RUN grep -vE 'torch$|torchvision$|torchaudio$' requirements.txt > temp_requireme
 COPY requirements_extra.txt .
 RUN if [ -f requirements_extra.txt ]; then cat requirements_extra.txt && pip install --no-cache-dir -r requirements_extra.txt; fi
 
+# Numpyy2.x系と相性が悪いので、Numpy1.x系にダウングレードする
+RUN pip install "numpy<2"
+
 # エントリポイントの作成 (WebUI起動スクリプト)
 # --listen 0.0.0.0 で外部からアクセス可能にする
 # --port 8188 はデフォルトだが明示
-ENTRYPOINT ["python3", "main.py", "--listen", "0.0.0.0", "--port", "8188", "--lowvram", "--cpu-vae"]
+# ENTRYPOINT ["python3", "main.py", "--listen", "0.0.0.0", "--port", "8188", "--lowvram", "--cpu-vae"]

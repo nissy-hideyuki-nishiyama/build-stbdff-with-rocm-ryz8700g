@@ -5,9 +5,9 @@ services:
     # 2. 事前にビルドしたイメージや公開されているイメージを使う場合
     # image: your_username/comfyui-rocm:latest
     # image: rocm/comfyui:latest
-    image: comfyui-rocm:latest
+    image: comfyui-rocm:v7.1.1-numpy1x
     
-    container_name: comfyui_rocm
+    container_name: comfyui_rocm_711
     
     # ポートマッピング: ホストの8188ポートをコンテナの8188ポートに接続
     ports:
@@ -48,14 +48,26 @@ services:
     
     # 起動時の実行コマンド (docker run の末尾のコマンドに相当)
     # これにより、ComfyUIが指定されたオプションで起動されます。
+    # command: 
+    #   [
+    #     "python3", 
+    #     "main.py", 
+    #     "--highvram", 
+    #     "--fp16-text-enc",
+    #     "--use-pytorch-cross-attention",
+    #     "--listen", "0.0.0.0", 
+    #     "--port", "8188", 
+    #     "--cpu-vae"
+    #   ]
     command: 
       [
         "python3", 
-        "/app/ComfyUI/main.py", 
+        "main.py", 
+        "--highvram", 
+        "--force-fp16",
+        "--use-pytorch-cross-attention",
         "--listen", "0.0.0.0", 
-        "--port", "8188", 
-        "--lowvram", 
-        "--cpu-vae"
+        "--port", "8188"
       ]
     
     # デタッチモード (docker run -d に相当)

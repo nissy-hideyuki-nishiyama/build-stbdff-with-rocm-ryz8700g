@@ -53,8 +53,8 @@ services:
         "main.py", 
         "--fp8_e4m3fn-unet",
         # "--fp8_e4m3fn-text-enc",
-        # "--fp16-text-enc",
-        "--fp32-text-enc",
+        "--fp16-text-enc",
+        # "--fp32-text-enc",
         "--listen", "0.0.0.0", 
         "--port", "8288"
       ]
