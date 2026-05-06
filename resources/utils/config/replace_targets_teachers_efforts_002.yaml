@@ -1,0 +1,204 @@
+input_directory: /mnt/comfy_data/output/webtoon/Teachers_Efforts/prompts
+output_directory: /mnt/comfy_data/output/webtoon/Teachers_Efforts/converted_prompts_multi_001
+output_file: /mnt/comfy_data/output/webtoon/Teachers_Efforts/prompts/converted_prompts_multi_001.txt
+scan_subdir: true  # サブディレクトリも対象にする場合 true
+# replace strings
+replaced_string:
+  - 1boy: "1boy, Aki_Tomoya, 'saenai heroine no sodatekata'"
+  - 2boys: "2boy, Aki_Tomoya, faceless_male, 'saenai heroine no sodatekata'"
+  - 1girl: "1girl, <lora:hosaka_miyuki_ilxl_v1.0:1>, h_miyuki, light pink hairband, forehead, brown hair, long hair, brown eyes, glasses, round eyewear, rimless eyewear, <lora:T_nari_ilxl_v3:1.0>, t_n, portrait, 'Sentimental Graffiti'"
+  - 2girls: "2girls, <lora:hosaka_miyuki_ilxl_v1.0:1>, h_miyuki, light pink hairband, forehead, brown hair, long hair, brown eyes, glasses, round eyewear, rimless eyewear, <lora:T_nari_ilxl_v3:1.0>, t_n, portrait, 'Sentimental Graffiti', Kasumigaoka_Utaha, 'saenai heroine no sodatekata'"
+  - 3girls: "3girls, <lora:hosaka_miyuki_ilxl_v1.0:1>, h_miyuki, light pink hairband, forehead, brown hair, long hair, brown eyes, glasses, round eyewear, rimless eyewear, <lora:T_nari_ilxl_v3:1.0>, t_n, portrait, 'Sentimental Graffiti', Kasumigaoka_Utaha, Hyoudou_Mishiru, 'saenai heroine no sodatekata'"
+  - 4girls: "4girls, <lora:hosaka_miyuki_ilxl_v1.0:1>, h_miyuki, light pink hairband, forehead, brown hair, long hair, brown eyes, glasses, round eyewear, rimless eyewear, <lora:T_nari_ilxl_v3:1.0>, t_n, portrait, 'Sentimental Graffiti', Hyoudou_Mishiru, Sawamura_Spencer_Eriri, twintails, long_hair, 'saenai heroine no sodatekata'"
+  - sweat: perspiration
+  # outfit
+  # m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket, red pleated skirt, black thigh high
+  - black_hoodie: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - black_cardigan: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - black_jacket: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - black_pants: m_clothes, blazer, red neck ribbon
+  - black_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - black_skirt: m_clothes, red pleated skirt
+  - black_sweater: m_clothes, blazer, red neck ribbon, white collared shirt
+  - black_vest: m_clothes, blazer, brown jacket
+  - blue_dress: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket, red pleated skirt
+  - blue_jacket: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - blue_pants: m_clothes, blazer, red neck ribbon
+  - blue_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - blue_skirt: m_clothes, red pleated skirt
+  - bodysuit: m_clothes, blazer, red neck ribbon
+  - brown_pants: m_clothes, blazer, red neck ribbon
+  - brown_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - brown_skirt: m_clothes, red pleated skirt
+  - brown_vest: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - collared_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - denim: m_clothes, blazer, red neck ribbon
+  - denim_skirt: m_clothes, red pleated skirt
+  - dress: m_clothes, blazer, red neck ribbon, white collared shirt, red pleated skirt, black thigh high
+  - dress_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - formal: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - green_jacket: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - green_pants: m_clothes, blazer, red neck ribbon
+  - green_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - grey_hoodie: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - grey_jacket: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - grey_pants: m_clothes, blazer, red neck ribbon
+  - grey_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - grey_skirt: m_clothes, red pleated skirt
+  - grey_sweater: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - gym_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - gym_uniform: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - hakama_skirt: m_clothes, red pleated skirt
+  - high-waist_skirt: m_clothes, red pleated skirt
+  - hood: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - hood_down: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - hoodie: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - jacket: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - japanese_clothes: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket, red pleated skirt, black thigh high
+  - labcoat: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket, red pleated skirt, black thigh high
+  - long_skirt: m_clothes, red pleated skirt
+  - long_sleeves: m_clothes, blazer, red neck ribbon, white collared shirt
+  - pants: m_clothes, blazer, red pleated skirt
+  - pencil_skirt: m_clothes, red pleated skirt, black thigh high
+  - pink_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - pleated_skirt: m_clothes, red pleated skirt
+  - polo_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - red_hoodie: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - red_dress: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket, red pleated skirt, black thigh high
+  - ribbed_sweater: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - short_sleeves: m_clothes, blazer, red neck ribbon, white collared shirt
+  - skirt: m_clothes, red pleated skirt
+  - sleeveless_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - suit: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket, red pleated skirt, black thigh high
+  - sweater: m_clothes, blazer, red neck ribbon, white collared shirt
+  - sweater_vest: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - t-shirt: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - track_jacket: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - track_pants: m_clothes, blazer, red neck ribbon
+  - track_suit: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - vest: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - wet_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - white_dress: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket, red pleated skirt, black thigh high
+  - white_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - white_skirt: m_clothes, red pleated skirt
+  - white_sweater: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - yellow_pants: m_clothes, blazer, red neck ribbon
+  - yellow_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - yellow_sweater: m_clothes, blazer, red neck ribbon, white collared shirt, brown jacket
+  - off-shoulder_shirt: m_clothes, blazer, red neck ribbon, white collared shirt
+  - white_camisole: m_clothes, blazer, red neck ribbon, white collared shirt
+  - camisole: m_clothes, blazer, red neck ribbon, white collared shirt
+  # - pantyhose: black thigh high
+# deleted strings
+deleted_string:
+  # outfit
+  - black_footwear
+  - boots
+  - brown_footwear
+  - cuffs
+  - gloves
+  - grey_footwear
+  - high_heels
+  - necktie
+  - rug
+  - sandals
+  - scarf
+  - sleeveless
+  - white_socks
+  - sleeves_past_wrists
+  - swimsuit
+  - white_bikini
+  - white_border
+  - white_footwear
+  - white_gloves
+  # breast_size
+  - huge_breasts
+  - large_breasts
+  - medium_breasts
+  # style
+  - black_hair
+  - blonde_hair
+  - blue_hair
+  - brown_hair
+  - drill_hair
+  - facial_hair
+  - grey_hair
+  - hair_between_eyes
+  - light_brown_hair
+  - long_hair
+  - medium_hair
+  - messy_hair
+  - orange_hair
+  - pink_hair
+  - purple_hair
+  - red_hair
+  - short_hair
+  - antenna_hair
+  - hair_over_eyes
+  - hair_over_one_eye
+  - hair_twirling
+  - ahoge
+  - huge_breasts
+  - large_breasts
+  - brown_eyes
+  - hair_between_eyes
+  - mole
+  - mole_on_breast
+  - mole_under_eye
+  - mole_under_mouth
+  - black_eyes
+  - blue_eyes
+  - brown_eyes
+  - orange_eyes
+  - pillow_hug
+  - green_eyes
+  - grey_eyes
+  - pink_eyes
+  - purple_eyes
+  - red_eyes
+  - yellow_eyes
+  - pectorals
+  - toned_male
+  - black_hakama
+  - hakama
+  - hakama_skirt
+  - censored
+  - earrings
+  - necklace
+  - hoop_earrings
+  - houshou_marine
+  - japanese_clothes
+  - collar
+  - single_hair_bun
+  # text
+  - english_text
+  - korean_text
+  - thai_text
+  - roman_numeral
+  - sound_effects
+  - speech_bubble
+  - virtual_youtuber
+  - yaoi
+  - brown_background
+  - ear_blush
+  - futanari
+  - glasses
+  - opaque_glasses
+  - semi-rimless_eyewear
+  - mature_female
+  - spoken_ellipsis
+  # kouka
+  - bar_censor
+  - heart_censor
+  - blank_censor
+  - out-of-frame_censoring
+  - mosaic_censoring
+  - convenient_censoring
+  - twitter_username
+  # charactor  
+  - nishikino_maki
+  - otoko_no_ko
+  - nakano_ichika
+  - ikari_shinji
+  - pyra_\(xenoblade\)

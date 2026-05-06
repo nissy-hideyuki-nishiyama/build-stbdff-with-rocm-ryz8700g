@@ -1,0 +1,6 @@
+# mode_name: "webtoon_keyword_classify"
+mode_name: "all-MiniLM-L6-v2"
+
+categories_dict_path: "./config/classify/categories.yaml"
+input_keyword_path: "./Teachers_Efforts_strings_count_all_001.yaml"
+output_path: "./classified_keywords_Teachers_Efforts_001.json"
